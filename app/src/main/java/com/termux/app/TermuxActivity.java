@@ -154,9 +154,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
      */
     private boolean mIsVisible;
 
-    /** Whether the temporary VMOS dialog test has already been attempted. */
-    private boolean mVmosDialogTestShown;
-
     /**
      * If onResume() was called after onCreate().
      */
@@ -312,28 +309,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         Logger.logVerbose(LOG_TAG, "onResume");
 
         if (mIsInvalidState) return;
-
-        // Temporary VMOS dialog test: show after the activity is resumed and its window is active.
-        if (!mVmosDialogTestShown) {
-            mVmosDialogTestShown = true;
-            Logger.logDebug(LOG_TAG, "VMOS_DIALOG_TEST: onResume reached; scheduling dialog");
-            getWindow().getDecorView().post(() -> {
-                if (isFinishing() || isDestroyed()) {
-                    Logger.logDebug(LOG_TAG, "VMOS_DIALOG_TEST: activity is not available");
-                    return;
-                }
-                try {
-                    new AlertDialog.Builder(TermuxActivity.this)
-                        .setTitle("VMOS 弹窗测试")
-                        .setMessage("如果你能看到这个窗口，说明测试 APK 已成功在当前虚拟机运行。")
-                        .setPositiveButton("确定", (dialog, which) -> dialog.dismiss())
-                        .show();
-                    Logger.logDebug(LOG_TAG, "VMOS_DIALOG_TEST: dialog.show() called");
-                } catch (RuntimeException e) {
-                    Logger.logStackTraceWithMessage(LOG_TAG, "VMOS_DIALOG_TEST: failed to show dialog", e);
-                }
-            });
-        }
 
         if (mTermuxTerminalSessionActivityClient != null)
             mTermuxTerminalSessionActivityClient.onResume();
