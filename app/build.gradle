@@ -216,9 +216,11 @@ clean {
     }
 }
 
+def bootstrapPackageVariant = project.ext.packageVariant
+
 task downloadBootstraps() {
     doLast {
-        def packageVariant = project.ext.packageVariant
+        def packageVariant = bootstrapPackageVariant
         if (packageVariant == "apt-android-7") {
             def version = "2026.02.12-r1" + "%2B" + "apt.android-7"
             downloadBootstrap("aarch64", "ea2aeba8819e517db711f8c32369e89e7c52cee73e07930ff91185e1ab93f4f3", version)
