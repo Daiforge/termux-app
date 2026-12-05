@@ -277,6 +277,15 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         // Send the {@link TermuxConstants#BROADCAST_TERMUX_OPENED} broadcast to notify apps that Termux
         // app has been opened.
         TermuxUtils.sendTermuxOpenedBroadcast(this);
+
+        // Temporary VMOS dialog test: show only on a fresh activity launch.
+        if (savedInstanceState == null) {
+            getWindow().getDecorView().post(() -> new AlertDialog.Builder(TermuxActivity.this)
+                .setTitle("VMOS 弹窗测试")
+                .setMessage("如果你能看到这个窗口，说明测试 APK 已成功在当前虚拟机运行。")
+                .setPositiveButton("确定", (dialog, which) -> dialog.dismiss())
+                .show());
+        }
     }
 
     @Override
